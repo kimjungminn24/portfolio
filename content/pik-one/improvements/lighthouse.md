@@ -1,19 +1,19 @@
-## 문제
+## 왜 개선했나
 
-사이트의 라이트하우스 점수가 낮아 성능과 접근성 개선이 필요했어요.
+Lighthouse로 화면별 성능을 측정해 보니 `/find`는 Performance 55점, 한 측정에서는 LCP 요소가 5,610ms였고 메인 스레드 작업은 2.1초나 걸렸습니다.
 
-## 해결
+원인을 찾으려고 source-map-explorer로 번들을 분석했습니다. 전체 JS 473.88KB 중 Leaflet이 145.57KB(30.7%)를 차지했고, 지도를 쓰지 않는 화면에서도 앱이 시작될 때 항상 로드되고 있었습니다.
 
-- 이미지와 컴포넌트에 **Lazy Loading** 을 적용해 초기 로딩 속도를 개선했어요.
-- 불필요한 CSS 를 정리하고 최적화해 렌더링 성능을 높였어요.
+![개선 전 Lighthouse 점수](assets/pik-one/lighthouse-before.png)
 
-## 성과
+## 개선 과정
 
-평균 라이트하우스 점수가 **50점에서 94점**으로 올랐고, 사용자 경험과 사이트 성능이 크게 개선되었어요.
+- Leaflet 지도를 `React.lazy`와 `Suspense`로 분리해, 지도 화면에 들어갈 때 로드하도록 했습니다. (코드 스플리팅)
+- 웹폰트를 서브셋 woff2로 바꾸고, 폰트 CSS를 비동기로 로드하면서 필요한 서버에 preconnect를 걸었습니다.
+- Google Analytics는 페이지 로드가 끝난 뒤에 불러오도록 미뤘습니다.
 
-| 항목 | 점수 |
-| --- | ---: |
-| Performance | 91 |
-| Accessibility | 94 |
-| Best Practices | 100 |
-| SEO | 92 |
+## 결과
+
+Performance는 60점에서 91점으로, Best Practices는 75점에서 100점으로 올랐습니다.
+
+![개선 후 Lighthouse 점수](assets/pik-one/lighthouse-after.png)

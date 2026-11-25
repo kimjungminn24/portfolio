@@ -49,3 +49,41 @@
 [data-theme="modern"] .prose hr { border-top-style: solid; }
 [data-theme="modern"] .prose mark { border-radius: 4px; }
 [data-theme="modern"] .empty, [data-theme="modern"] .loading, [data-theme="modern"] .error { border-style: solid; }
+
+/* cleaner look: one layer of boxes, red only for results */
+[data-theme="modern"] { --ink-2: #5b5b66; }
+[data-theme="modern"] .hero { padding: 8px 0 0; border: 0; background: none; box-shadow: none; }
+[data-theme="modern"] .hero__name { font-size: 2.3em; }
+[data-theme="modern"] .pillar { padding: 20px; box-shadow: none; }
+[data-theme="modern"] .pillar::before { display: none; }
+[data-theme="modern"] .pillar:hover { transform: none; box-shadow: none; border-color: #cfcfd8; }
+[data-theme="modern"] .pillar__no { color: var(--ink-2); }
+
+[data-theme="modern"] .btn,
+[data-theme="modern"] .card,
+[data-theme="modern"] .item,
+[data-theme="modern"] .metric,
+[data-theme="modern"] .project-hero { box-shadow: none; }
+[data-theme="modern"] .btn:hover,
+[data-theme="modern"] .card:hover,
+[data-theme="modern"] .item:hover { box-shadow: none; border-color: #c9c9d3; }
+[data-theme="modern"] .btn--primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+[data-theme="modern"] .btn--primary:hover { border-color: var(--ink); }
+
+[data-theme="modern"] .badge { background: #ececf1; color: var(--ink); }
+[data-theme="modern"] .badge--featured { background: var(--ink) !important; color: #fff !important; }
+[data-theme="modern"] .item__no { color: var(--ink-2); }
+[data-theme="modern"] .item__more { color: var(--ink-2); }
+[data-theme="modern"] .item:hover .item__more { color: var(--ink); }
+[data-theme="modern"] .section__count { background: none; }
+[data-theme="modern"] .prose a { color: var(--ink); text-decoration-color: #b8b8c2; text-underline-offset: 3px; }
+
+[data-theme="modern"] .project-hero { width: 100%; }
+
+@media (max-width: 640px) {
+  [data-theme="modern"] .pillar__text { display: none; }
+  [data-theme="modern"] .pillar { padding: 16px; }
+  [data-theme="modern"] .pillar__items { gap: 8px; }
+}
+/* illustrations (no real screenshot yet) stay small instead of filling the page */
+[data-theme="modern"] .project-hero--art { width: min(100%, 480px); }
